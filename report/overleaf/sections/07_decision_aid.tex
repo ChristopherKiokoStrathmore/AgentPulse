@@ -1,0 +1,48 @@
+% Decision aid: the morning allocation rule
+\docheader{AgentPulse \textperiodcentered{} Liquidity allocation study \textperiodcentered{} Nairobi mobile-money network \textperiodcentered{} 7 of 9}{Decision aid: the morning allocation rule}{One page for the owner and supervisor during measurement and shadow testing. Use it without the consultant}
+
+\begin{callout}{The rule, in one line}
+\textbf{Allocate as you do today. Record the advisory figure next to it. Move money only on your own judgement and within approved limits, until the pilot gate is passed.}
+\end{callout}
+
+\subsubsection*{Every morning (before opening, about 8 am)}
+
+\begin{enumerate}
+  \item Check each outlet's closing balance from last night and any refusals logged yesterday.
+  \item Set opening cash and e-float as you normally do. Write it in the log as \textbf{Actual}.
+  \item Look up the outlet's advisory figure: average daily need over the last 14 days. Write it as \textbf{Advisory}, with its reason (for example ``14-day avg; payday window'').
+  \item If the date falls in the \textbf{payday window (26th to 4th)} or on a Friday or Saturday, expect demand above the 14-day average. Do not cut a busy outlet below yesterday's level on the advisory figure alone.
+  \item Respect the agreed planning thresholds: at least KES 30,000 cash and KES 20,000 e-float per outlet, and owner approval for any transfer above KES 50,000.
+\end{enumerate}
+
+\subsubsection*{During the day and at close (about 7 pm)}
+
+\begin{itemize}
+  \item Attendant alerts supervisor \textrightarrow{} supervisor approves replenishment through authorised channels, as now. Record time, amount and cost.
+  \item At reconciliation, check every outlet has a refusal log for the day, \textbf{including ``zero refusals''}.
+\end{itemize}
+
+\subsubsection*{Quick decision table}
+
+{\small
+\rowcolors{2}{rowgrey}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.450\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.550\linewidth-2\tabcolsep\relax}@{}}
+\rowcolor{teal}\color{white}\textbf{If you see...} & \color{white}\textbf{Then...} \\
+\endfirsthead
+\rowcolor{teal}\color{white}\textbf{If you see...} & \color{white}\textbf{Then...} \\
+\endhead
+Outlet short repeatedly in the past week & Raise it at the weekly check-in; review its opening amount \\ \arrayrulecolor{rulegrey}\hline
+Advisory figure much lower than Actual at a quiet outlet & Keep Actual. In the simulation, quiet outlets suffered most from cuts \\ \arrayrulecolor{rulegrey}\hline
+Advisory higher than Actual at a busy outlet on a payday & Consider a top-up within limits; note it in the log \\ \arrayrulecolor{rulegrey}\hline
+Log missing for an outlet-day & Treat as missing, not as zero refusals. Chase before close \\ \arrayrulecolor{rulegrey}\hline
+Any reserve breach, reconciliation gap or security incident & Stop and escalate to the owner immediately \\ \arrayrulecolor{rulegrey}\hline
+\end{longtable}}
+
+\subsubsection*{Pilot gate (days 61-90)}
+
+Pilot a new rule only if the shadow test shows \textbf{at least a 10\% relative fall in shortage-day rate, no rise in refusals, no extra capital and no more than 5\% extra replenishment cost.}
+
+
+\begin{calloutgrey}{Dashboard}
+AgentPulse dashboard: \textbf{\url{https://agentpulse-nairobi-mvp.vercel.app}}. Use \textbf{Liquidity} to see balances and shortage risk, \textbf{Decision Centre} to preview a reallocation before acting, and \textbf{Reports} to check data sources and export records. The dashboard currently runs on simulated demonstration records and does not move money. Its figures are not this study's results.
+\end{calloutgrey}

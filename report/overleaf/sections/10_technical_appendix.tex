@@ -1,0 +1,102 @@
+% Technical appendix
+\docheader{Technical appendix \textperiodcentered{} for the academic reviewer}{Technical appendix}{Method, reproducibility, validation and full sensitivity results}
+
+\subsection*{A1. Reproducible workflow}
+
+{\small
+\rowcolors{1}{white}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.180\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.820\linewidth-2\tabcolsep\relax}@{}}
+\cellcolor{teallight}\textbf{\color{tealdark}Repository} & github.com/ChristopherKiokoStrathmore/AgentPulse (public), commit fc64d06 (17 Nov 2026) \\ \arrayrulecolor{rulegrey}\hline
+\cellcolor{teallight}\textbf{\color{tealdark}Script} & analysis/decision\_\allowbreak{}analysis.py; tests in analysis/test\_\allowbreak{}decision\_\allowbreak{}analysis.py \\ \arrayrulecolor{rulegrey}\hline
+\cellcolor{teallight}\textbf{\color{tealdark}Commands} & python analysis/decision\_\allowbreak{}analysis.py --out analysis/results  \textperiodcentered{}  cd analysis \&\& pytest -q test\_\allowbreak{}decision\_\allowbreak{}analysis.py \\ \arrayrulecolor{rulegrey}\hline
+\cellcolor{teallight}\textbf{\color{tealdark}Re-run} & 2 Dec 2026, Python 3.13.5, numpy 2.5.5, pandas 3.0.6 (script) / 3.1.2 (tests), matplotlib 3.11.2. Note: the repo pins pandas below 3; the re-run on pandas 3.x reproduced the documented headline figures exactly (960/1,830, 981/1,830, KES 66.48M, KES 36.36M, 18 scenarios) \\ \arrayrulecolor{rulegrey}\hline
+\cellcolor{teallight}\textbf{\color{tealdark}Tests} & 4 passed: deterministic generator (2,760 rows, 30 outlets); identical budgets and denominators (1,830 each); no same-day future leakage; invalid input rejected. 13,800 pandas deprecation warnings (Timestamp.dayofweek), no failures \\ \arrayrulecolor{rulegrey}\hline
+\cellcolor{teallight}\textbf{\color{tealdark}Outputs} & data\_\allowbreak{}quality\_\allowbreak{}report.json, daily\_\allowbreak{}liquidity\_\allowbreak{}needs.csv, evaluated\_\allowbreak{}allocations.csv, evaluated\_\allowbreak{}outlet\_\allowbreak{}days.csv, baseline\_\allowbreak{}vs\_\allowbreak{}proposed.csv, sensitivity\_\allowbreak{}results.csv, three figures (copied to analysis\_\allowbreak{}outputs/) \\ \arrayrulecolor{rulegrey}\hline
+\cellcolor{teallight}\textbf{\color{tealdark}SHA-256 (first 12)} & baseline\_\allowbreak{}vs\_\allowbreak{}proposed.csv 45277819d1a9 \textperiodcentered{} sensitivity\_\allowbreak{}results.csv 318d753d9a00 \textperiodcentered{} data\_\allowbreak{}quality\_\allowbreak{}report.json d99452261e09 \textperiodcentered{} daily\_\allowbreak{}liquidity\_\allowbreak{}needs.csv 74d571d47f2d \\ \arrayrulecolor{rulegrey}\hline
+\cellcolor{teallight}\textbf{\color{tealdark}Report charts} & Figures 1-4 of the report are drawn by src/charts.py directly from the CSV outputs above, with no hand-entered values \\ \arrayrulecolor{rulegrey}\hline
+\end{longtable}}
+
+\subsection*{A2. Data generation (co-designed simulated scenario)}
+
+Seed 8402. For outlet i (0-29): activity = 0.65 + (i/29)\textasciicircum{}1.65 $\times$ 1.65, so outlet codes are ordered from quieter to busier; cash mix = 0.68 + (i mod 7) x 0.065; float mix = 1.55 - cash mix; outlet noise \textasciitilde{} N(0, 0.04). Daily base = KES 84,000 x activity x day-of-week (Fri/Sat 1.16, Sun 0.91, else 1.0) x payday (1.22 on days 26-4) x October (1.04) x (1 + noise). Cash and float needs multiply the base by their mix and a mean-one lognormal shock (sigma 0.20 cash, 0.22 float), rounded to KES 100. The demand features reflect the discussions with the client (outlet heterogeneity, deposit/withdrawal mix, Friday, weekend and payday effects). The parameter values themselves are modelling choices, not estimates from records.
+
+
+\subsection*{A3. Policies, KPI and why scenario analysis}
+
+\begin{itemize}
+  \item \textbf{Capital:} per resource, round(median August daily network need x 1.10, -2) = KES 3,185,500 cash and KES 2,575,500 e-float per day, identical for both rules (asserted in code).
+  \item \textbf{Comparison rule:} equal split (KES 106,183 cash per outlet). A transparent benchmark, explicitly not verified current practice.
+  \item \textbf{Candidate rule:} floor = min(KES 30,000, capital/30 $\times$ 0.92) per outlet; the remainder is shared in proportion to each outlet's mean need over the 14 days ending on day t - lag (lag 1 in the base case). Only data strictly before day t is used.
+  \item \textbf{KPI:} an outlet-day counts as short if cash OR float need exceeds its allocation, counted once. Evaluated on 1 Sep to 31 Oct 2026 (1,830 outlet-days per rule). Unmet KES is summed across both resources.
+  \item \textbf{Why this method:} there are no real records to fit or validate a predictive model, so a forecasting model would only add unsupported precision. A transparent scenario comparison with fixed capital is explainable to the client, tests the actual decision, and the sensitivity grid shows what could flip it. No predictive metrics, p-values or confidence intervals are reported, because none would be defensible.
+  \item \textbf{Error costs in business terms:} under-allocation produces refusals (lost service, commission and trust). Over-allocation leaves idle capital that a busier outlet needed. The KPI weights a small shortfall the same as a large one; the unmet-KES measure weights by size. The two diverge here, and the client chose the KPI.
+\end{itemize}
+
+\subsection*{A4. Full sensitivity results (18 scenarios)}
+
+{\small
+\rowcolors{2}{rowgrey}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.143\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.143\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.143\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr0.143\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr0.143\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr0.143\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.143\linewidth-2\tabcolsep\relax}@{}}
+\rowcolor{teal}\color{white}\textbf{Demand} & \color{white}\textbf{Capital (x median need)} & \color{white}\textbf{Lag (days)} & \color{white}\textbf{Equal split} & \color{white}\textbf{Trailing rule} & \color{white}\textbf{Change (pp)} & \color{white}\textbf{Verdict} \\
+\endfirsthead
+\rowcolor{teal}\color{white}\textbf{Demand} & \color{white}\textbf{Capital (x median need)} & \color{white}\textbf{Lag (days)} & \color{white}\textbf{Equal split} & \color{white}\textbf{Trailing rule} & \color{white}\textbf{Change (pp)} & \color{white}\textbf{Verdict} \\
+\endhead
+90\% & 100\% & 1 & 51.64\% & 52.46\% & +0.82 & Worse \\ \arrayrulecolor{rulegrey}\hline
+90\% & 100\% & 3 & 51.64\% & 52.79\% & +1.15 & Worse \\ \arrayrulecolor{rulegrey}\hline
+90\% & 110\% & 1 & 44.64\% & 39.18\% & -5.46 & Better \\ \arrayrulecolor{rulegrey}\hline
+90\% & 110\% & 3 & 44.64\% & 39.45\% & -5.19 & Better \\ \arrayrulecolor{rulegrey}\hline
+90\% & 120\% & 1 & 38.31\% & 26.07\% & -12.24 & Better \\ \arrayrulecolor{rulegrey}\hline
+90\% & 120\% & 3 & 38.31\% & 26.50\% & -11.81 & Better \\ \arrayrulecolor{rulegrey}\hline
+100\% & 100\% & 1 & 58.63\% & 66.61\% & +7.98 & Worse \\ \arrayrulecolor{rulegrey}\hline
+100\% & 100\% & 3 & 58.63\% & 66.50\% & +7.87 & Worse \\ \arrayrulecolor{rulegrey}\hline
+100\% & 110\% & 1 & 52.46\% & 53.61\% & +1.15 & Worse \\ \arrayrulecolor{rulegrey}\hline
+100\% & 110\% & 3 & 52.46\% & 53.61\% & +1.15 & Worse \\ \arrayrulecolor{rulegrey}\hline
+100\% & 120\% & 1 & 45.63\% & 41.75\% & -3.88 & Better \\ \arrayrulecolor{rulegrey}\hline
+100\% & 120\% & 3 & 45.63\% & 41.86\% & -3.77 & Better \\ \arrayrulecolor{rulegrey}\hline
+110\% & 100\% & 1 & 66.78\% & 77.87\% & +11.09 & Worse \\ \arrayrulecolor{rulegrey}\hline
+110\% & 100\% & 3 & 66.78\% & 77.81\% & +11.03 & Worse \\ \arrayrulecolor{rulegrey}\hline
+110\% & 110\% & 1 & 58.63\% & 67.38\% & +8.75 & Worse \\ \arrayrulecolor{rulegrey}\hline
+110\% & 110\% & 3 & 58.63\% & 67.21\% & +8.58 & Worse \\ \arrayrulecolor{rulegrey}\hline
+110\% & 120\% & 1 & 52.84\% & 55.25\% & +2.41 & Worse \\ \arrayrulecolor{rulegrey}\hline
+110\% & 120\% & 3 & 52.84\% & 55.36\% & +2.52 & Worse \\ \arrayrulecolor{rulegrey}\hline
+\end{longtable}}
+
+\notetext{Base case: demand 100\%, capital 110\%, lag 1 day. Source: analysis\_\allowbreak{}outputs/sensitivity\_\allowbreak{}results.csv.}
+
+\subsection*{A5. Additional breakdowns (derived from evaluated\_\allowbreak{}allocations.csv and evaluated\_\allowbreak{}outlet\_\allowbreak{}days.csv)}
+
+{\small
+\rowcolors{2}{rowgrey}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.333\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr0.333\linewidth-2\tabcolsep\relax}>{\raggedleft\arraybackslash}p{\dimexpr0.333\linewidth-2\tabcolsep\relax}@{}}
+\rowcolor{teal}\color{white}\textbf{Measure} & \color{white}\textbf{Equal split} & \color{white}\textbf{Trailing rule} \\
+\endfirsthead
+\rowcolor{teal}\color{white}\textbf{Measure} & \color{white}\textbf{Equal split} & \color{white}\textbf{Trailing rule} \\
+\endhead
+Cash shortage outlet-days (of 1,830) & 750 & 718 \\ \arrayrulecolor{rulegrey}\hline
+E-float shortage outlet-days (of 1,830) & 684 & 620 \\ \arrayrulecolor{rulegrey}\hline
+Days short on both resources & 474 & 357 \\ \arrayrulecolor{rulegrey}\hline
+Unmet cash (KES) & 38,171,502.50 & 20,571,339.60 \\ \arrayrulecolor{rulegrey}\hline
+Unmet e-float (KES) & 28,307,600.00 & 15,786,146.68 \\ \arrayrulecolor{rulegrey}\hline
+September shortage outlet-days (of 900) & 448 (49.78\%) & 442 (49.11\%) \\ \arrayrulecolor{rulegrey}\hline
+October shortage outlet-days (of 930) & 512 (55.05\%) & 539 (57.96\%) \\ \arrayrulecolor{rulegrey}\hline
+Outlets where the trailing rule had fewer / more / equal shortage days & - & 14 / 15 / 1 \\ \arrayrulecolor{rulegrey}\hline
+Range of shortage days per outlet (of 61) & 0 to 61 & 10 to 54 \\ \arrayrulecolor{rulegrey}\hline
+\end{longtable}}
+
+\subsection*{A6. Original script figures}
+
+\reportfigure{figures/script_01_policy_comparison.png}{Script figure 01\_\allowbreak{}policy\_\allowbreak{}comparison.png (as generated).}
+
+\reportfigure{figures/script_02_outlet_segments.png}{Script figure 02\_\allowbreak{}outlet\_\allowbreak{}segments.png: the 12 outlets with the most shortage days under the equal split, shortage outlet-days out of 61.}
+
+\reportfigure{figures/script_03_assumption_sensitivity.png}{Script figure 03\_\allowbreak{}assumption\_\allowbreak{}sensitivity.png: capital 110\% slice of the sensitivity grid.}
+
+\subsection*{A7. Relationship to the AgentPulse dashboard}
+
+The dashboard (Next.js on Vercel; FastAPI with PostgreSQL on Railway) uses a \textbf{separate} simulated dataset: 30 simulated outlets, a 36-month monthly series (Nov 2023 to Oct 2026), transaction samples and balanced ledger entries. Public context comes from WorldPop population estimates, Open-Meteo rainfall and OpenStreetMap tiles, all with attribution. The dashboard has no authentication, no production Airtel credentials and no automated transfers. Its KPIs are not the study's results.
+
+
+\subsection*{A8. Data layers and confidentiality}
+
+Original layer: generated needs (provenance = ``synthetic''). Derived layer: allocations, unmet amounts, shortage flags, outlet-day aggregates. No corrections and no imputation. No customer identifiers, phone numbers, account numbers or outlet locations exist in any layer. Outlet codes are pseudonyms. Small-group risk: tier results cover 10 outlets each and use simulated data only, so no real outlet performance can be inferred.
+

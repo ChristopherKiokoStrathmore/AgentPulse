@@ -1,0 +1,74 @@
+% Data quality report
+\docheader{AgentPulse \textperiodcentered{} Liquidity allocation study \textperiodcentered{} Nairobi mobile-money network \textperiodcentered{} 4 of 9}{Data quality report}{Audit of the simulated liquidity-need dataset (seed 8402) used in the study, with gaps to close in real records}
+
+\begin{calloutgrey}{What this dataset is}
+A \textbf{privacy-preserving simulated scenario dataset}. Its demand assumptions were co-designed with the client. It is not, and does not stand in for, real outlet records, which this pack does not show. The audit checks that the analysis workflow is sound; it does not check the quality of real operational data.
+\end{calloutgrey}
+
+\subsection*{Scope}
+
+{\small
+\rowcolors{1}{white}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.240\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.760\linewidth-2\tabcolsep\relax}@{}}
+\cellcolor{teallight}\textbf{\color{tealdark}Unit of analysis} & Outlet x calendar date (one row per outlet per day) \\ \arrayrulecolor{rulegrey}\hline
+\cellcolor{teallight}\textbf{\color{tealdark}Time period} & 1 Aug to 31 Oct 2026 (92 days). August (31 days) = warm-up history only. Evaluation = 1 Sep to 31 Oct 2026 (61 days) \\ \arrayrulecolor{rulegrey}\hline
+\cellcolor{teallight}\textbf{\color{tealdark}Record count} & 2,760 rows = 30 outlets x 92 days (expected complete panel: 2,760) \\ \arrayrulecolor{rulegrey}\hline
+\cellcolor{teallight}\textbf{\color{tealdark}Evaluated outlet-days} & 1,830 per allocation rule (30 $\times$ 61), the same denominator for both rules \\ \arrayrulecolor{rulegrey}\hline
+\cellcolor{teallight}\textbf{\color{tealdark}Exclusions} & August excluded from KPI evaluation (used only as trailing history). No rows dropped \\ \arrayrulecolor{rulegrey}\hline
+\cellcolor{teallight}\textbf{\color{tealdark}Key assumptions} & Daily need is generated, not observed. Reallocation each morning is frictionless: transport cost and delivery time are not modelled. Daily capital is fixed at 110\% of the median August network need \\ \arrayrulecolor{rulegrey}\hline
+\end{longtable}}
+
+\subsection*{Data dictionary and data layers}
+
+{\small
+\rowcolors{2}{rowgrey}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.170\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.240\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.170\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.420\linewidth-2\tabcolsep\relax}@{}}
+\rowcolor{teal}\color{white}\textbf{Field} & \color{white}\textbf{Type / unit} & \color{white}\textbf{Layer} & \color{white}\textbf{Definition} \\
+\endfirsthead
+\rowcolor{teal}\color{white}\textbf{Field} & \color{white}\textbf{Type / unit} & \color{white}\textbf{Layer} & \color{white}\textbf{Definition} \\
+\endhead
+date & Date (daily) & Original (generated) & Trading date \\ \arrayrulecolor{rulegrey}\hline
+outlet\_\allowbreak{}id & Text code AP-001 to AP-030 & Original (generated) & Pseudonymous outlet code; no locations \\ \arrayrulecolor{rulegrey}\hline
+cash\_\allowbreak{}need\_\allowbreak{}kes & Number, KES (rounded to 100) & Original (generated) & Simulated cash needed that day to serve withdrawals \\ \arrayrulecolor{rulegrey}\hline
+float\_\allowbreak{}need\_\allowbreak{}kes & Number, KES (rounded to 100) & Original (generated) & Simulated e-float needed that day to serve deposits \\ \arrayrulecolor{rulegrey}\hline
+provenance & Text & Original & Always ``synthetic''; flags that the row is not a real record \\ \arrayrulecolor{rulegrey}\hline
+allocated\_\allowbreak{}kes & Number, KES & Derived & Opening amount given to the outlet by each rule \\ \arrayrulecolor{rulegrey}\hline
+unmet\_\allowbreak{}kes & Number, KES & Derived & max(0, need - allocation): simulated unserved liquidity \\ \arrayrulecolor{rulegrey}\hline
+shortage & 0/1 & Derived & 1 if unmet\_\allowbreak{}kes > 0 for that resource \\ \arrayrulecolor{rulegrey}\hline
+outlet-day shortage & 0/1 & Derived & 1 if cash OR float was short that day (counted once) \\ \arrayrulecolor{rulegrey}\hline
+\end{longtable}}
+
+\textbf{Corrections:} none. The workflow rejects invalid rows (missing, negative or duplicate keys) instead of repairing them. \textbf{Imputed values:} none.
+
+
+\subsection*{Audit results}
+
+{\small
+\rowcolors{2}{rowgrey}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.260\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.360\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.380\linewidth-2\tabcolsep\relax}@{}}
+\rowcolor{teal}\color{white}\textbf{Check} & \color{white}\textbf{Result} & \color{white}\textbf{Comment} \\
+\endfirsthead
+\rowcolor{teal}\color{white}\textbf{Check} & \color{white}\textbf{Result} & \color{white}\textbf{Comment} \\
+\endhead
+Duplicates (outlet x date) & 0 & Checked; duplicates would stop the run \\ \arrayrulecolor{rulegrey}\hline
+Missing periods / outlet-days & 0 of 2,760 & Complete 30 $\times$ 92 panel \\ \arrayrulecolor{rulegrey}\hline
+Missing values & 0 in every field & Nulls would stop the run \\ \arrayrulecolor{rulegrey}\hline
+Negative values & 0 (cash and float) & Negative values would stop the run \\ \arrayrulecolor{rulegrey}\hline
+Inconsistent units & None & All amounts in KES, rounded to KES 100 \\ \arrayrulecolor{rulegrey}\hline
+Coverage & 30 of 30 outlets; 92 of 92 days & Run refuses data without exactly 30 outlets or full Aug-Oct coverage \\ \arrayrulecolor{rulegrey}\hline
+Cash need distribution & p1 KES 32,000 \textperiodcentered{} median KES 92,450 \textperiodcentered{} p99 KES 270,464 & Across 2,760 outlet-days \\ \arrayrulecolor{rulegrey}\hline
+Float need distribution & p1 KES 26,759 \textperiodcentered{} median KES 71,000 \textperiodcentered{} p99 KES 237,079 & Across 2,760 outlet-days \\ \arrayrulecolor{rulegrey}\hline
+Outliers (1.5 x IQR rule) & Cash 45 (1.6\%) \textperiodcentered{} float 97 (3.5\%) & Flagged, not removed. All are high values at busier outlets (AP-017 to AP-030); 71\% of cash and 47\% of float outliers fall in the payday window, versus 32\% of all days \\ \arrayrulecolor{rulegrey}\hline
+\end{longtable}}
+
+\subsection*{Gaps to close with real records (the measurement period)}
+
+\begin{itemize}
+  \item \textbf{Verified refusals do not exist yet} as a record. The real KPI needs a daily refusal log that includes confirmed zero-refusal days.
+  \item \textbf{Closures, provider outages and missing logs} must be recorded so they can be excluded from the denominator. Partial outages are recorded separately.
+  \item \textbf{Replenishment time and cost} per transfer (planning estimates: e-float 5 to 20 minutes; cash 20 to 120 minutes; transport KES 100 to 500 per trip) are not yet observed.
+  \item \textbf{Actual allocation decisions} are informal. Each morning's actual opening amount must be recorded for the shadow comparison.
+  \item \textbf{Customers who leave before a transaction starts} are not in transaction records; only the counter log can capture them.
+\end{itemize}
+
+\notetext{Source: AgentPulse decision\_\allowbreak{}analysis.py (seed 8402) outputs, re-run 2 Dec 2026. Privacy-preserving simulated scenario whose demand assumptions were co-designed with the client; no real outlet records are shown or used. Full JSON: analysis\_\allowbreak{}outputs/data\_\allowbreak{}quality\_\allowbreak{}report.json.}

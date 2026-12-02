@@ -1,0 +1,41 @@
+% Client engagement log
+\docheader{AgentPulse \textperiodcentered{} Liquidity allocation study \textperiodcentered{} Nairobi mobile-money network \textperiodcentered{} 3 of 9}{Client engagement log}{Four in-person touchpoints on Sundays (1, 8, 15 and 22 November 2026), the client questions that changed the work, and the written confirmation}
+
+\notetext{Participants: Vincent Muindi (client) and Christopher Nguu Kioko (consultant). Discussion points are summarised in the third person from the consultation record. The client consented in writing to these discussions being shared (Appendix). \textbf{Channel:} all four sessions were held in person, on Sundays.}
+
+{\small
+\rowcolors{2}{rowgrey}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.100\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.130\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.220\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.400\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.150\linewidth-2\tabcolsep\relax}@{}}
+\rowcolor{teal}\color{white}\textbf{Date} & \color{white}\textbf{Purpose} & \color{white}\textbf{Key questions / topics} & \color{white}\textbf{Client response (as discussed)} & \color{white}\textbf{Next action} \\
+\endfirsthead
+\rowcolor{teal}\color{white}\textbf{Date} & \color{white}\textbf{Purpose} & \color{white}\textbf{Key questions / topics} & \color{white}\textbf{Client response (as discussed)} & \color{white}\textbf{Next action} \\
+\endhead
+1 Nov 2026 & Discovery & What decision is hardest? What goes wrong? How is it decided today? & Different outlets have different deposit and withdrawal patterns. Liquidity, profitability and expansion were raised as concerns; liquidity is the first priority: spread existing cash and e-float to reduce refusals without adding capital. Agreed to focus on the existing 30 outlets and liquidity allocation. & Consultant to define the analytical approach \\ \arrayrulecolor{rulegrey}\hline
+8 Nov 2026 & Data and KPI validation & Which records exist? What counts as a refusal? How should data be kept confidential? & Discussed balances, transaction types, refusals and data confidentiality. Agreed to build a simulated example together instead of using real records, and to define the liquidity measures. The primary KPI (share of outlet-days with a verified refusal) and its definition were worked through during KPI validation. & Consultant to prepare the prototype and data dictionary \\ \arrayrulecolor{rulegrey}\hline
+15 Nov 2026 & Interim findings and feedback & Does the dashboard help? What about profit and future outlet placement? & Reviewed the dashboard, profitability implications and possible future outlet placement. Asked for clearer liquidity warnings and decision support, including a location recommendation feature. & Consultant to revise the prototype (done: clearer warnings; placement map with adjustable weights) \\ \arrayrulecolor{rulegrey}\hline
+22 Nov 2026 & Final presentation and handover & Are the recommendations useful? What evidence is needed before acting? & Reviewed the revised map, outlet trends and recommendations. Discussed the finding that the trailing rule shrinks shortfalls but adds affected days, and that funds should not be moved on simulated results. Outcome: prototype reviewed, no live deployment authorised; measurement and parallel evaluation agreed as the next step. & Client and consultant to agree measurement and handover (this pack) \\ \arrayrulecolor{rulegrey}\hline
+22 Nov 2026 (WhatsApp) & Written confirmation & Permission to name the client, share discussions and present the data & Confirmed in writing: may be named; discussions may be shared with the lecturer for class study; real data must not be shown, and the simulated data generated together should be used. Typed names in place of signatures also approved. & Verbatim message filed in the Appendix \\ \arrayrulecolor{rulegrey}\hline
+\end{longtable}}
+
+\subsection*{Client questions and how they changed the work}
+
+{\small
+\rowcolors{2}{rowgrey}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.270\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.380\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.350\linewidth-2\tabcolsep\relax}@{}}
+\rowcolor{teal}\color{white}\textbf{Question or request} & \color{white}\textbf{Response given} & \color{white}\textbf{What changed} \\
+\endfirsthead
+\rowcolor{teal}\color{white}\textbf{Question or request} & \color{white}\textbf{Response given} & \color{white}\textbf{What changed} \\
+\endhead
+How will this help improve profitability? & Liquidity warnings and allocation analysis may reduce missed service, but the effect on profit has to be measured. Unserved value is not revenue or profit. & Added actionable outlet-level indicators. The report keeps unserved value, revenue and margin as separate measures. \\ \arrayrulecolor{rulegrey}\hline
+Where should I open another outlet? & A suitability model can compare demand, traffic, population and coverage, but it does not guarantee returns. & Added an interactive placement map with adjustable weights to the dashboard, kept outside this study's single decision. \\ \arrayrulecolor{rulegrey}\hline
+Explain the reason and the amount behind each morning recommendation. & Every advisory figure should show its basis (14-day average need, payday flag) and the KES amount. & The decision aid shows the reason and amount per outlet, and the shadow log records them next to the actual allocation. \\ \arrayrulecolor{rulegrey}\hline
+(KPI discussion) What if the amount short falls but more days are affected? & The client said he would not adopt a new rule straight away in that case. & This became the decision criterion. It is exactly the pattern the simulation showed, so the recommendation is to measure and shadow-test, not to roll out. \\ \arrayrulecolor{rulegrey}\hline
+\end{longtable}}
+
+\subsection*{Professional updates and comprehension check}
+
+\begin{itemize}
+  \item \textbf{Progress updates:} the client and consultant met in person weekly, on Sundays, up to 22 Nov 2026. These meetings were the regular updates on work done, emerging evidence, decisions needed, risks and next steps.
+  \item \textbf{Comprehension check (relayed by the consultant, not a verbatim quote):} the client sees AgentPulse as a way to track all transactions in one unified system. He sees it as useful for float allocation and for deciding where to set up his next agent outlet. The main caveat (results are simulated, so real refusals must be measured before allocations change) and the next action (refusal logging, then shadow testing) were discussed at the 22 Nov final review. His summary focused on the system's uses, not the caveat, so the caveat will be restated and checked at the 4 Jan 2027 review. Outlet placement remains outside this study's decision.
+  \item Output revised after feedback: dashboard warnings and decision support (after 15 Nov); decision aid reason-and-amount column (after the morning-recommendation request).
+\end{itemize}

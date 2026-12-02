@@ -1,0 +1,114 @@
+% Should the network change how it allocates cash and e-float each morning?
+\docheader{AgentPulse \textperiodcentered{} Liquidity allocation study \textperiodcentered{} Nairobi mobile-money network \textperiodcentered{} 5 of 9}{Should the network change how it allocates cash and e-float each morning?}{Consultancy report for Vincent Muindi \textperiodcentered{} Liquidity allocation across 30 Nairobi outlets \textperiodcentered{} December 2026}
+
+\begin{callout}{The answer in one paragraph}
+\textbf{Not yet.} In a simulated scenario co-designed with the client, the candidate rule (give each outlet a share of the day's capital in proportion to its last 14 days of need) cut total unmet liquidity from KES 66.48M to KES 36.36M. It also \textbf{increased} the share of outlet-days with a shortage from 52.46\% (960 of 1,830) to 53.61\% (981 of 1,830), which is 1.15 percentage points worse on the agreed primary KPI. In the KPI discussion the client said he would not adopt a rule that shrinks shortfalls while more days are affected. \textbf{Recommendation:} keep current allocation practice, start logging verified refusals at all 30 outlets from 7 Dec 2026, then shadow-test the rule on paper for four weeks before any decision to pilot.
+\end{callout}
+
+\noindent\kpibox{0.242}{52.46\% \textrightarrow{} 53.61\%}{Primary KPI: outlet-days with any shortage (960 \textrightarrow{} 981 of 1,830). Worse by 1.15 pp}\hfill\kpibox{0.242}{KES 66.48M \textrightarrow{} 36.36M}{Simulated unmet liquidity, Sep-Oct 2026. 45.31\% lower; not revenue or profit}\hfill\kpibox{0.242}{6 of 18}{Scenarios in which the rule improved the primary KPI}\hfill\kpibox{0.242}{0}{Real refusal records available today. This is the gap to close first}\par\medskip
+
+\subsection*{1. The decision}
+
+Each morning the supervisor decides how much cash and e-float each of the 30 outlets opens with. Today that decision draws on previous closing balances, recent demand, staff requests and experience, with discretionary adjustments for Fridays, weekends and paydays. When an outlet runs short, customers are refused or redirected and the supervisor arranges replenishment, which takes 5 to 20 minutes for e-float and 20 to 120 minutes for cash (planning estimates). The client's first priority is to \textbf{reduce customer refusals by spreading the existing money better, without adding capital.}
+
+
+\textbf{Question tested:} if the same daily capital were allocated by recent outlet demand rather than spread evenly, would fewer outlet-days run short? \textbf{Primary KPI:} the share of outlet-days with any cash or e-float shortage. \textbf{Supporting measure:} the KES value of need that could not be served.
+
+
+\begin{calloutgrey}{About the evidence}
+The analysis uses a \textbf{privacy-preserving simulated scenario}: 30 simulated outlets over 1 Aug to 31 Oct 2026, with demand patterns (busy and quiet outlets, cash-heavy and float-heavy mixes, Friday, weekend and payday peaks) co-designed with the client. No real outlet records are used or shown. Both rules receive the same capital every day: KES 3.19M cash and KES 2.58M e-float, which is 110\% of the median August daily need. The comparison rule (even split) is a simple benchmark, not a model of the client's actual judgement-based practice.
+\end{calloutgrey}
+
+\subsection*{2. The evidence}
+
+\reportfigure{figures/chart1_primary_kpi.png}{Figure 1. Primary KPI and unmet liquidity for both rules, 1 Sep to 31 Oct 2026, 1,830 outlet-days per rule. Source: AgentPulse decision\_\allowbreak{}analysis.py (seed 8402) outputs, re-run 2 Dec 2026. Privacy-preserving simulated scenario whose demand assumptions were co-designed with the client; no real outlet records are shown or used.}
+
+\textbf{What we observed (in the simulation):} the trailing rule left 21 more outlet-days short (981 vs 960 of 1,830) but left KES 30.12M less need unserved. Both cash and e-float shortfalls got smaller. Cash shortage outlet-days fell from 750 to 718 and e-float from 684 to 620. Days short on both resources fell from 474 to 357. More outlet-days were nonetheless short on at least one resource.
+
+
+\reportfigure{figures/chart2_segments.png}{Figure 2. Shortage-day rate by simulated demand tier, 610 outlet-days per tier per rule, 1 Sep to 31 Oct 2026. Average simulated daily cash need: lower tier about KES 60,000, mid about KES 100,300, higher about KES 153,900. Source: AgentPulse decision\_\allowbreak{}analysis.py (seed 8402) outputs, re-run 2 Dec 2026. Privacy-preserving simulated scenario whose demand assumptions were co-designed with the client; no real outlet records are shown or used.}
+
+\textbf{What we observed:} the rule moves money from quiet outlets to busy ones. Busy outlets went from short on 593 of 610 days (97.2\%) to 483 (79.2\%). Quiet outlets went from 46 of 610 (7.5\%) to 165 (27.0\%). The rule did better at 14 outlets, worse at 15, and the same at 1. The busy outlets' shortfalls are large, so the KES total falls sharply. The quiet outlets' new shortfalls are small, but each one counts as an affected day, so the day count rises.
+
+
+\reportfigure{figures/chart3_payday.png}{Figure 3. Shortage-day rate in the payday window (26th to 4th; 19 days = 570 outlet-days) vs other days (42 days = 1,260 outlet-days), 1 Sep to 31 Oct 2026. Source: AgentPulse decision\_\allowbreak{}analysis.py (seed 8402) outputs, re-run 2 Dec 2026. Privacy-preserving simulated scenario whose demand assumptions were co-designed with the client; no real outlet records are shown or used.}
+
+\textbf{What we observed:} on ordinary days the trailing rule was better (42.5\% vs 46.9\% of outlet-days short). In the payday window it was worse (78.1\% vs 64.7\%). The monthly pattern agrees: September was roughly level (442 vs 448 of 900), while October was worse (539 vs 512 of 930).
+
+
+\subsection*{3. What it means}
+
+{\small
+\rowcolors{2}{rowgrey}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.330\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.400\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.270\linewidth-2\tabcolsep\relax}@{}}
+\rowcolor{teal}\color{white}\textbf{Observed in the simulation} & \color{white}\textbf{Our interpretation} & \color{white}\textbf{Untested assumption behind it} \\
+\endfirsthead
+\rowcolor{teal}\color{white}\textbf{Observed in the simulation} & \color{white}\textbf{Our interpretation} & \color{white}\textbf{Untested assumption behind it} \\
+\endhead
+Total unmet need fell 45.31\% (KES 30.12M) over 61 days, about KES 0.49M a day across the network & Matching money to demand serves more value. This is \textbf{unserved need, not revenue, margin or profit}: commission per transaction was not modelled & Real demand behaves like the co-designed scenario \\ \arrayrulecolor{rulegrey}\hline
+21 more outlet-days were short: about one extra outlet short every three days & On the client's chosen KPI, more customers would meet a ``sorry, no cash'' day at some outlet, even if fewer shillings go unserved & Every shortfall, however small, causes a refusal \\ \arrayrulecolor{rulegrey}\hline
+Quiet outlets went from rarely short to short on 27\% of days & The 14-day average gives quiet outlets too little to absorb normal day-to-day swings & The minimum reserve per outlet (KES 30,000) is the right floor \\ \arrayrulecolor{rulegrey}\hline
+The rule loses in the payday window & A 14-day look-back trails the month-end surge, so busy days are under-served just when demand jumps (likely, not proven) & Payday effect is similar in size to the scenario (+22\%) \\ \arrayrulecolor{rulegrey}\hline
+\end{longtable}}
+
+\textbf{Association, not causation:} these differences come from a simulation, so they show how the two rules behave under the assumed demand. They do not show what would happen at the real outlets. The equal-split benchmark is also not the client's current practice. Real practice already adjusts for Fridays, weekends and paydays, so it may well do better than either rule here.
+
+
+\subsection*{4. Options}
+
+{\small
+\rowcolors{2}{rowgrey}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.170\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.220\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.160\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.270\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.180\linewidth-2\tabcolsep\relax}@{}}
+\rowcolor{teal}\color{white}\textbf{Option} & \color{white}\textbf{What it involves} & \color{white}\textbf{Cost} & \color{white}\textbf{Expected benefit (and evidence)} & \color{white}\textbf{Main trade-off} \\
+\endfirsthead
+\rowcolor{teal}\color{white}\textbf{Option} & \color{white}\textbf{What it involves} & \color{white}\textbf{Cost} & \color{white}\textbf{Expected benefit (and evidence)} & \color{white}\textbf{Main trade-off} \\
+\endhead
+A. Keep current practice, unchanged & No change & None & None new; refusals stay unmeasured & The network cannot tell whether allocation is getting better or worse \\ \arrayrulecolor{rulegrey}\hline
+B. Adopt the trailing rule now & Supervisor allocates by 14-day average from tomorrow & Training; possible extra replenishment trips & Simulated unmet need -45\%, but the primary KPI is 1.15 pp worse; wins in only 6 of 18 scenarios & Risks more refusal days at quiet outlets and on paydays. Not supported \\ \arrayrulecolor{rulegrey}\hline
+C. Measure, then shadow-test (recommended) & Log verified refusals for four weeks; then record what the rule would have done next to what was done & Under 10 min per outlet per day of staff time; no capital & Gives the first real baseline; shows whether the rule beats real practice before any money moves & Delays any change by about 2 months \\ \arrayrulecolor{rulegrey}\hline
+D. Add capital & Raise daily cash and float pools & Extra working capital & In the scenario, 20\% more capital cuts the even-split shortage rate from 52.46\% to 45.63\% & Outside scope: the client asked for no additional capital \\ \arrayrulecolor{rulegrey}\hline
+\end{longtable}}
+
+\subsection*{5. Recommendation}
+
+\begin{callout}{Recommended course of action}
+\textbf{Do not change live allocations.} Use the next 90 days to (1) measure verified refusals at all 30 outlets, with closer monitoring at 10 representative sites; (2) shadow-test the trailing rule against actual practice, with no model-driven transfers; and (3) decide on a supervised pilot only if the rule meets the agreed thresholds. The thresholds include at least a 10\% relative fall in the shortage-day rate, no increase in refusals, no added capital and no more than 5\% extra replenishment cost. Full records, owners and steps are in the Recommendations document.
+\end{callout}
+
+\subsection*{6. Uncertainty}
+
+\reportfigure{figures/chart4_sensitivity.png}{Figure 4. Change in primary KPI (trailing minus even split, percentage points) for 18 scenarios: demand at 90/100/110\%, capital at 100/110/120\% of median August need, information lag of 1 or 3 days. 1,830 outlet-days per scenario, 1 Sep to 31 Oct 2026. Source: AgentPulse decision\_\allowbreak{}analysis.py (seed 8402) outputs, re-run 2 Dec 2026. Privacy-preserving simulated scenario whose demand assumptions were co-designed with the client; no real outlet records are shown or used.}
+
+The result is \textbf{fragile in a way that matters for the decision}. When capital comfortably exceeds demand, the rule helps by up to 12.24 pp (demand 90\%, capital 120\%). When capital is tight, it hurts by up to 11.09 pp (demand 110\%, capital 100\%). The information lag (1 vs 3 days) barely matters. These are scenario ranges, not statistical confidence intervals: no real data exists to estimate those.
+
+
+\subsubsection*{Limitations that could change the decision}
+
+\begin{itemize}
+  \item \textbf{Simulated demand.} Real patterns, seasonality (December holidays) and outlet mixes may differ.
+  \item \textbf{Benchmark is not real practice.} The even split is a stand-in. Current judgement-based allocation may already beat both rules.
+  \item \textbf{Capital level.} The scenario sizes capital from simulated demand (KES 3.19M cash, KES 2.58M e-float per day). The planning figures discussed were KES 1.5M of each, with a 10\% central reserve. Figure 4 shows that the verdict depends on this ratio.
+  \item \textbf{Frictionless transfers.} Transport cost, delivery time, approval limits and security rules are not modelled.
+  \item \textbf{Shortfall vs refusal.} The simulation treats any shortfall as a shortage day; a real refusal needs a customer to be turned away.
+  \item \textbf{Conflict of interest.} The client is the consultant's cousin. To limit bias, the KPI was agreed before results were shown, the unfavourable KPI result is reported in full, and no live change is recommended without real evidence.
+\end{itemize}
+
+\begin{calloutgrey}{Is AI or machine learning needed?}
+No, not at this stage. A transparent rule (a 14-day average with a minimum floor) is enough to test the idea, and the owner can check it by hand. A forecasting or ML model would only make sense after several months of verified refusal and balance records. It would have to beat this simple rule on the client's KPI in a time-ordered test, with a human approving every transfer.
+\end{calloutgrey}
+
+\subsection*{7. Next action}
+
+{\small
+\rowcolors{2}{rowgrey}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.220\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.580\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr0.200\linewidth-2\tabcolsep\relax}@{}}
+\rowcolor{teal}\color{white}\textbf{When} & \color{white}\textbf{What} & \color{white}\textbf{Who} \\
+\endfirsthead
+\rowcolor{teal}\color{white}\textbf{When} & \color{white}\textbf{What} & \color{white}\textbf{Who} \\
+\endhead
+From 30 Nov 2026 & Prepare: train staff on the refusal log; print the staff guide; confirm the 10 monitoring sites (3 commercial, 3 residential, 2 commuter, 2 lower-volume) & Owner and supervisor \\ \arrayrulecolor{rulegrey}\hline
+7 Dec 2026 to 3 Jan 2027 (days 1-30) & Baseline: log verified refusals, opening balances and replenishments at all 30 outlets & Attendants and supervisor \\ \arrayrulecolor{rulegrey}\hline
+4 Jan 2027 & First review: baseline KPI, log completeness, and whether the thresholds still make sense & Owner, with the consultant \\ \arrayrulecolor{rulegrey}\hline
+Next 4 weeks (days 31-60) & Shadow test: record the rule's advisory figure next to the actual allocation; no model-driven transfers & Supervisor; consultant analyses \\ \arrayrulecolor{rulegrey}\hline
+Days 61-90 & Decision gate: pilot only if the thresholds are met and Airtel limits and reserve rules are confirmed & Owner \\ \arrayrulecolor{rulegrey}\hline
+\end{longtable}}

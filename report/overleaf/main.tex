@@ -1,0 +1,74 @@
+% AgentPulse -- DSA 8402 Data Science Consultancy Capstone (full marked submission)
+% Compile with pdfLaTeX (Overleaf default). Run twice for bookmarks.
+\documentclass[10pt,a4paper]{article}
+\newcommand{\footertext}{DSA 8402 Consultancy Capstone \textperiodcentered{} Christopher Nguu Kioko \textperiodcentered{} AgentPulse \textperiodcentered{} Simulated scenario data only}
+\input{preamble}
+\title{AgentPulse: DSA 8402 Data Science Consultancy Capstone}
+\author{Christopher Nguu Kioko}
+\hypersetup{pdftitle={AgentPulse: DSA 8402 Data Science Consultancy Capstone},pdfauthor={Christopher Nguu Kioko}}
+\begin{document}
+
+% ---------------- Cover (the only page with university branding) ----------------
+\begin{titlepage}
+\pagecolor{tealdark}\color{white}
+\vspace*{18mm}
+{\footnotesize\bfseries\color{teallight}STRATHMORE UNIVERSITY \textperiodcentered{} MSC DATA SCIENCE AND ANALYTICS\par}
+{\footnotesize\bfseries\color{teallight}DSA 8402 COMMUNICATION STRATEGIES FOR ANALYSTS \textperiodcentered{} DATA SCIENCE CONSULTANCY CAPSTONE\par}
+\vspace{14mm}
+{\fontsize{28}{33}\selectfont\bfseries AgentPulse: allocating cash and e-float across 30 Nairobi mobile-money outlets\par}
+\vspace{5mm}
+{\large\color{teallight}Client pack, technical appendix, AI use log and reflection\par}
+\vfill
+{\color{teallight}\rule{\linewidth}{0.4pt}}\par\vspace{4mm}
+\begin{tabular}{@{}ll@{}}
+\color{white}Student: & \color{white}\textbf{Christopher Nguu Kioko} \textperiodcentered{} Student no. 2254157\\
+\color{white}Client: & \color{white}\textbf{Vincent Muindi}, Nairobi mobile-money (Airtel Money) agent network, 30 outlets\\
+\color{white}Workflow: & \color{white}github.com/ChristopherKiokoStrathmore/AgentPulse (analysis/, commit fc64d06)\\
+\color{white}Dashboard: & \color{white}agentpulse-nairobi-mvp.vercel.app\\
+\color{white}Date: & \color{white}December 2026\\
+\end{tabular}
+\par\vspace{6mm}
+{\bfseries Contents\par}\vspace{1mm}
+{\small
+\begin{minipage}[t]{0.48\linewidth}
+\begin{enumerate}[leftmargin=16pt]
+\item Project charter
+\item Audience map
+\item Client engagement log
+\item Data quality report
+\item Consultancy report
+\item Recommendations and 30--90 day plan
+\item Decision aid
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\begin{enumerate}[leftmargin=16pt,start=8]
+\item Owner briefing
+\item Staff action guide
+\item Technical appendix
+\item AI use log
+\item Reflection
+\item Appendix: client written confirmation
+\item Sources and references
+\end{enumerate}
+\end{minipage}}
+\vspace*{8mm}
+\end{titlepage}
+\nopagecolor\color{ink}
+\setcounter{page}{1}
+
+\input{sections/01_charter}
+\input{sections/02_audience_map}
+\input{sections/03_engagement_log}
+\input{sections/04_data_quality}
+\input{sections/05_consultancy_report}
+\input{sections/06_recommendations}
+\input{sections/07_decision_aid}
+\input{sections/08_owner_briefing}
+\input{sections/09_staff_guide}
+\input{sections/10_technical_appendix}
+\input{sections/11_ai_use_log}
+\input{sections/12_reflection}
+\input{sections/13_appendix_confirmation}
+\input{sections/15_references}
+\end{document}
